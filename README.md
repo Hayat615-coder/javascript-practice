@@ -1,16 +1,18 @@
 # JavaScript Practice
 
-A simple JavaScript project demonstrating basic text analysis in `index.js`.
+A simple JavaScript project demonstrating basic text processing in `index.js`.
 
 ## Description
 
-This project counts word frequency from a sample text, sorts words by frequency, and prints:
+This project analyzes a sample sentence and prints results for:
 
 - total word count
-- frequency of each word
-- number of unique words
-- most common word
-- repeated words
+- each word converted to uppercase
+- number of words with 5 or more letters
+- a URL-friendly slug joined by hyphens
+- whether the sentence contains the word "fox"
+- the longest word and its length
+- the total number of letters across all words
 
 ## Run
 
@@ -20,4 +22,4 @@ node index.js
 
 ## File
 
-- `index.js` — main script for word frequency analysis
+- `index.js` — main script for text analysis and output
