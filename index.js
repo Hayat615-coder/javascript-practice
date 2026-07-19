@@ -1,23 +1,28 @@
-const text = "the cat sat on the mat the cat ran";
+const text = "the quick brown fox jumps";
 const words = text.split(" ");
-console.log(`Total words: ${words.length}`);
-const freq = words.reduce((previous, current) => {
-  previous[current] = (previous[current] || 0) + 1;
-  return previous;
-}, {});
-const sorted = Object.entries(freq).sort(
-  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-);
-
-for (const [word, count] of sorted) {
-  console.log(`${word.toUpperCase()} → ${count}`);
+console.log(`Word count: ${words.length}`);
+const upper = words.map((element) => {
+  return element.toUpperCase();
+});
+for (const elements of upper) {
+  console.log(`${elements}`);
 }
-const unique = Object.keys(sorted);
-console.log("unique words:", unique.length);
-const [word, count] = sorted[0];
-console.log(`most common: ${word} (${count} times)`);
-const repeatedWords = sorted
-  .filter(([_, count]) => count > 1)
-  .map(([word]) => word);
-
-console.log(`Repeated words: ${repeatedWords.join(", ")}`);
+const select = words.filter((highest) => {
+  return highest.length >= 5;
+});
+console.log(`Long words (5+ letters): ${select.length}`);
+const slug = words.join("-");
+console.log(`Slug:`, slug);
+const containFox = words.some((check) => {
+  check === "fox";
+  return check;
+});
+console.log(`Contains "Fox":`, containFox);
+const longest = upper.reduce((longest, current) => {
+  return current.length > longest.length ? current : longest;
+});
+console.log(`Longest word: ${longest} (${longest.length}  letters)`);
+const total = upper.reduce((prev, curr) => {
+  return (curr += prev);
+});
+console.log(`Total letters: ${total.length}`);
